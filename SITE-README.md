@@ -17,7 +17,6 @@ Open `index.html` through a server (not by double-click) so fonts load; Netlify/
 
 ## Fonts (all Google Fonts, loaded from the <link> in every page)
 - Bricolage Grotesque – all pages (as in the design)
-- Be Vietnam Pro + Archivo – Resume page (as in the design)
 - "pranipaat" logo: the design uses the font Samarkan, which is not a web font. The logo is an image
   (`images/common/wordmark.png`, cropped from your portfolio PDF). Export the text layer from Figma as SVG
   and replace that file for a perfectly sharp logo.

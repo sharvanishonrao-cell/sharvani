@@ -1,5 +1,5 @@
 /* Sharvani Honrao – portfolio. Source of truth: Figma file "portfolio-download", page "website".
-   Design width 1440, side margins 56. Fonts: Bricolage Grotesque (all pages), Be Vietnam Pro + Archivo (Resume). */
+   Design width 1440, side margins 56. Font: Bricolage Grotesque (all pages). */
 :root{
   --fg:#111;--mute:#6d6d6d;--line:#e8e8e8;--soft:#f3f3f3;--panel:#ececec;
   --pad:clamp(20px,3.89vw,56px);
@@ -119,46 +119,38 @@ p,h1,h2,h3{margin:0}
 .about-text .lead{font-size:clamp(1.5rem,2.36vw,2.125rem);line-height:1.25}
 .about-text .body{font-weight:300;font-size:19px;line-height:1.55;max-width:600px}
 
-/* ---------- Resume ---------- */
-.resume{display:grid;grid-template-columns:322.5fr 337.5fr 358.5fr 421.5fr;max-width:1440px;margin:0 auto;position:relative;font-family:"Be Vietnam Pro",var(--font);font-variation-settings:normal;color:#303030;min-height:810px}
-.resume::before{content:"";position:absolute;top:0;bottom:0;left:calc(661.5/1440*100%);right:0;background:var(--panel);border-radius:3.75px}
-.resume>section{position:relative;padding-top:55.5px;padding-bottom:56px;min-width:0}
-.resume h2{font-family:"Archivo",var(--font);font-variation-settings:"wdth" 100;font-weight:500;font-size:18px;line-height:1.25;color:#242424;text-transform:uppercase;margin-bottom:34px}
-.res-edu{padding-left:30px;padding-right:20px}
-.res-skills{padding-right:20px}
-.res-exp{padding-left:21px;padding-right:16px}
-.res-eng{padding-right:var(--pad);padding-left:0}
-.edu-item{display:flex;gap:12px;margin-bottom:55px}
-.timeline{display:flex;flex-direction:column;align-items:center;flex:none;width:15px;font-family:"Archivo",sans-serif;font-size:9px;line-height:1.25;color:#303030}
-.timeline span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-.timeline i{display:block;width:1px;height:25.5px;background:#303030;margin:5px 0}
-.edu-body{padding-left:3px}
-.edu-body .school{font-weight:400;font-size:15px;line-height:1.35;margin-bottom:12px}
-.edu-body .role{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100;font-weight:500;font-size:15px;line-height:1.25;text-transform:uppercase;margin-bottom:0}
-.edu-body .course{font-weight:300;font-size:15px;line-height:1.25}
-.skill-group{margin-bottom:21px}
-.skill-group h3{font-weight:500;font-size:15px;line-height:1.25;margin-bottom:6px}
-.skill-group p{font-weight:300;font-size:13.5px;line-height:1.3;letter-spacing:.04em}
-.skill-group.soft p{letter-spacing:0}
-.icons{display:flex;align-items:center;margin:8px 0 33px}
+/* ---------- Resume ----------
+   One font (the site font) and one type scale:
+   18px section heading, 16px item title, 14px everything else. */
+.resume{display:grid;grid-template-columns:1fr 1fr 1.12fr 1.12fr;margin:16px var(--pad) 0;color:#242424}
+.resume::before{content:"";grid-column:3/5;grid-row:1;background:var(--panel);border-radius:4px}
+.resume>section{display:flow-root;grid-row:1;min-width:0;padding:40px 24px 16px}
+.resume>.res-edu{grid-column:1;padding-left:0}
+.resume>.res-skills{grid-column:2}
+.resume>.res-exp{grid-column:3}
+.resume>.res-eng{grid-column:4}
+.resume h2{font-weight:600;font-size:18px;line-height:1.3;text-transform:uppercase;margin-bottom:28px}
+.r-item{margin-bottom:32px}
+.resume h3{font-weight:600;font-size:16px;line-height:1.35;margin-bottom:4px}
+.resume p,.r-link{font-size:14px;line-height:1.5}
+.r-sub{font-weight:500}
+.r-meta{color:#5c5c5c}
+.r-text{font-weight:300;margin-top:8px}
+.resume h3+.r-text{margin-top:0}
+.r-text+.r-sub{margin-top:16px}
+.r-text+.r-sub+.r-text{margin-top:2px}
+.r-link{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-position:from-font;overflow-wrap:anywhere}
+.r-link:hover{color:var(--mute)}
+.r-eng{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}
+.r-logo{width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.r-logo img{width:100%;height:100%;object-fit:contain}
+/* each logo file has a different amount of empty space around it */
+.r-logo-hack img{transform:scale(2)}
+.r-logo-xpo img{transform:scale(1.4)}
+.icons{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;margin-top:8px}
 .icons .ic{position:relative;overflow:hidden;flex:none;height:31.5px}
 .icons .ic img{position:absolute;max-width:none}
-.exp-item{margin-bottom:15px}
-.exp-item h3{font-weight:500;font-size:15px;line-height:1.25;letter-spacing:.04em;margin-bottom:6.75px}
-.exp-item .org{font-weight:400;font-size:13.5px;line-height:1.25;letter-spacing:.04em;text-decoration:underline;text-underline-position:from-font;display:block}
-.exp-item .dur{font-weight:300;font-size:13.5px;line-height:1.25;letter-spacing:.04em;display:block;margin-bottom:8.6px}
-.exp-item .desc{font-weight:300;font-size:12px;line-height:1.25;letter-spacing:.04em;color:#242424;max-width:320px}
-.eng{display:flex;gap:16px;margin-bottom:37px}
-.eng .logo-box{flex:none;width:54.7px}
-.eng .logo-box img{width:100%;height:auto;object-fit:contain}
-.eng-body{min-width:0}
-.eng-body .t{font-weight:400;font-size:15px;line-height:1.25}
-.eng-body .l{font-weight:300;font-size:15px;line-height:1.25}
-.eng-body a.lk:hover{color:var(--fg)}
-.eng-body .lk{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100;font-weight:300;font-size:15px;line-height:1.25;color:#666;text-decoration:underline;text-underline-position:from-font;display:block;margin-top:6px}
-a.lk:hover{color:var(--fg)}
-.eng-body .xpo-role{font-style:italic;font-weight:400;font-size:15px;line-height:1.25;margin-top:12px}
-.eng-body .xpo-desc{font-weight:300;font-size:12px;line-height:1.25;margin-top:3px}
+@media (min-width:1260px) and (max-width:1439px){.icons{zoom:.8}}
 
 /* ---------- Resume download ---------- */
 .resume-download{display:flex;justify-content:center;padding:40px var(--pad)}
@@ -211,16 +203,16 @@ a.lk:hover{color:var(--fg)}
 .contact{background:var(--ct-bg,#fff);color:var(--fg,#111)}
 .site-footer{background:var(--ft-bg,#fff)}
 
+/* ---------- Resume in two columns ---------- */
+@media (max-width:1259px){
+  .resume{grid-template-columns:1fr 1fr}
+  .resume::before{grid-column:1/3;grid-row:2}
+  .resume>.res-exp{grid-column:1;grid-row:2}
+  .resume>.res-eng{grid-column:2;grid-row:2}
+}
 /* ---------- Tablet ---------- */
 @media (max-width:1100px){
   .cards-8{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .resume{grid-template-columns:1fr 1fr;min-height:0}
-  .resume::before{display:none}
-  .res-exp,.res-eng{background:var(--panel)}
-  .res-exp{padding:55.5px 24px 56px 24px;grid-column:1;grid-row:2}
-  .res-eng{padding:55.5px 24px 56px 24px;grid-column:2;grid-row:2}
-  .res-edu{padding:55.5px 24px 56px var(--pad);grid-column:1;grid-row:1}
-  .res-skills{padding:55.5px var(--pad) 56px 24px;grid-column:2;grid-row:1}
 }
 @media (max-width:900px){
   .hero{flex-direction:column;align-items:flex-start;padding-top:48px;gap:24px}
@@ -252,10 +244,10 @@ a.lk:hover{color:var(--fg)}
   .selected{padding-top:32px}
   .about-band,.contact{padding-top:48px;padding-bottom:48px}
   .about-text .body{font-size:17px}
-  .resume{grid-template-columns:1fr}
-  .res-edu,.res-skills,.res-exp,.res-eng{grid-column:1;grid-row:auto;padding-left:var(--pad);padding-right:var(--pad)}
-  .res-exp{padding-bottom:24px}
-  .exp-item .desc{max-width:none}
+  .resume{display:block}
+  .resume::before{display:none}
+  .resume>section{padding:32px 0 0}
+  .resume>.res-exp,.resume>.res-eng{background:var(--panel);margin:0 calc(-1 * var(--pad));padding:32px var(--pad) 0}
   .contact-links{gap:20px 40px}
   .next-row{flex-direction:column;padding-bottom:48px}
   .contact-list{padding-bottom:64px}
